@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="Gzc1k9nfZX6TMoWdZSHCQ6hMluA8CfacZr03ynytZ70" />
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star ID 服务恢复公告 - Caelus Studio 新闻中心</title>
+  <meta name="description" content="Caelus Studio 公告：Star ID、终端控制台、论坛、状态页及各站点登录已全部恢复。本文说明本次中断的起因、影响范围、处理过程与后续安排。" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Caelus Studio" />
+  <meta property="og:title" content="Star ID 服务恢复公告" />
+  <meta property="og:description" content="Caelus Studio 公告：Star ID、终端控制台、论坛、状态页及各站点登录已全部恢复。本文说明本次中断的起因、影响范围、处理过程与后续安排。" />
+  <meta property="og:locale" content="zh_CN" />
+  <script>
+    (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0b0b0b;
+      --bg-card: #111;
+      --text-primary: #f0f0f0;
+      --text-secondary: #d0d0d0;
+      --text-muted: #888;
+      --border-color: rgba(255,255,255,0.06);
+      --accent: #0a84ff;
+      --accent-soft: rgba(10,132,255,0.12);
+      --footer-color: #555;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f5f5f5;
+      --bg-card: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #2a2a2a;
+      --text-muted: #555;
+      --border-color: rgba(0,0,0,0.08);
+      --accent: #0a84ff;
+      --accent-soft: rgba(10,132,255,0.10);
+      --footer-color: #999;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== 自定义圆形光标 ===== */
+    body { cursor: none; }
+    a, button { cursor: none !important; }
+    .custom-cursor {
+      position: fixed; top: 0; left: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.3);
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s, border-color 0.2s;
+      will-change: transform;
+    }
+    [data-theme="light"] .custom-cursor {
+      background: rgba(0,0,0,0.06);
+      border-color: rgba(0,0,0,0.15);
+    }
+    .custom-cursor.hover {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.15);
+    }
+    [data-theme="light"] .custom-cursor.hover {
+      background: rgba(0,0,0,0.04);
+      border-color: rgba(0,0,0,0.08);
+    }
+    @media (pointer: coarse) {
+      .custom-cursor { display: none !important; }
+      body { cursor: auto; }
+      a, button { cursor: auto !important; }
+    }
+
+    /* ===== 导航栏 ===== */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: transparent;
+      transition: background 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-nav.scrolled {
+      background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+      border-bottom-color: var(--border-color);
+    }
+    .nav-brand { font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; }
+    .nav-right { display: flex; align-items: center; gap: 1.6rem; }
+    .nav-links { display: flex; gap: 1.6rem; }
+    .nav-links a { font-size: 0.88rem; color: var(--text-secondary); transition: color 0.3s ease; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .theme-toggle {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    .theme-toggle:hover { transform: scale(1.06); }
+    .theme-toggle svg { width: 19px; height: 19px; fill: currentColor; }
+
+    /* ===== 文章主体 ===== */
+    .article { max-width: 720px; margin: 0 auto; padding: 8.5rem 1.5rem 0; }
+    .news-meta {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.8rem; color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+    .news-tag {
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-soft);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .article h1 {
+      font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .article .lead {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 2.2rem;
+    }
+    .article .hero-img {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin-bottom: 2.4rem;
+    }
+    .article .hero-img img { width: 100%; display: block; }
+    .article .prose p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 1.3rem;
+    }
+    .article .prose h2 { font-size: 1.35rem; font-weight: 600; margin: 2.4rem 0 1rem; letter-spacing: -0.01em; }
+    .article .prose a { color: var(--accent); }
+    .article .prose a:hover { text-decoration: underline; }
+    .article .prose .highlight-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.8rem 0;
+      line-height: 1.9;
+      font-weight: 300;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .article .prose .highlight-box b { color: var(--text-primary); font-weight: 500; }
+    .back-link { display: inline-block; margin-top: 3rem; font-size: 0.92rem; color: var(--accent); }
+    .back-link:hover { text-decoration: underline; }
+    .back-link.top { margin: 0 0 2rem; font-size: 0.85rem; }
+    .site-footer {
+      max-width: 720px;
+      margin: 3.5rem auto 0;
+      padding: 2rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      color: var(--footer-color);
+      font-size: 0.82rem;
+    }
+    .site-footer span:last-child { color: var(--text-muted); }
+
+    /* ===== 入场动画 ===== */
+    .reveal { opacity: 0; }
+    .reveal.reveal-visible { animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 760px) {
+      .site-nav { padding: 0 1.3rem; }
+      .nav-links { display: none; }
+      .article { padding-top: 7rem; }
+    }
+  </style>
+<link rel="stylesheet" href="https://www.caelus.top/fonts/opposans40/result.css">
+<style>
+/* Caelus Studio 统一字体 OPPO Sans 4.0：标题 medium(500) 正文 regular(400) */
+html,body{font-family:'OPPO Sans 4.0','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-weight:400}
+h1,h2,h3,h4,h5,h6{font-weight:500 !important;-webkit-text-stroke:.3px currentColor}
+</style>
+
+</head>
+<body data-pagefind-ignore>
+
+<div class="custom-cursor" id="customCursor"></div>
+
+<!-- ===== 导航栏 ===== -->
+<nav class="site-nav" id="siteNav">
+  <a class="nav-brand" href="https://www.caelus.top/">Caelus Studio</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="https://www.caelus.top/">主站首页</a></li>
+      <li><a href="https://www.caelus.top/nav/">导航</a></li>
+      <li><a href="./">新闻中心</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换深色/浅色模式">
+      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== 文章 ===== -->
+<article class="article reveal">
+  <a class="back-link top" href="./">← 返回新闻中心</a>
+  <div class="news-meta">
+    <span class="news-tag">服务公告</span>
+    <span>2026 年 12 月 12 日</span>
+  </div>
+  <h1>Star ID 服务恢复公告</h1>
+  <p class="lead">12 月 11 日起，Star ID 与终端控制台出现全面中断。经过约一天的处理，我们把整套后端迁到了自有环境，相关服务已于 12 月 12 日全部恢复。本文说明起因、影响范围、处理过程与后续安排。</p>
+
+  <div class="prose">
+    <h2>起因</h2>
+    <p>Star ID 与终端控制台原先运行在第三方应用托管平台上。12 月 11 日，该平台对我们名下所有服务的访问被整体拒绝——控制台、账号、OAuth、统计数据等接口同时返回 403，不再提供服务。这不是我们自己的代码改动导致的，但结果一样：整条对外链路中断。</p>
+    <p>同一时间我们确认到，可用的完整数据备份停留在 11 月 1 日，此后一个月内产生的部分注册、登录与订单记录无法完整取回。</p>
+
+    <h2>影响范围</h2>
+    <div class="highlight-box">
+      <b>账号：</b>Star ID 账号中心（登录 / 注册 / 找回密码）<br>
+      <b>授权：</b>OAuth 2.0 授权服务与 SDK 接入<br>
+      <b>控制台：</b>Caelus Terminal 全站<br>
+      <b>站点：</b>状态页、论坛、商店下单、VBA 生成器、新闻中心的登录态与访问统计
+    </div>
+
+    <h2>处理过程</h2>
+    <p>在判断原平台短期内无法恢复后，我们没有等它，而是直接把整套后端搬到了自有环境：Cloudflare Workers，域名 <a href="https://terminal.caelus.top/" target="_blank" rel="noopener">terminal.caelus.top</a>。</p>
+    <p>原服务是一个近四千行的 Node 单体，我们写了一层兼容运行时，让原有业务逻辑几乎不加改动就能跑在新环境上；随后从 11 月 1 日的快照全量导入用户、订单、论坛与访问记录，并逐一修正域名解析、路由匹配与各站点指向的后端地址。状态页原来的数据源也随平台一起下线，这次顺手在新后端上重做了公开的站点检测接口。</p>
+
+    <h2>当前状态</h2>
+    <div class="highlight-box">
+      <b>已恢复：</b>Star ID 登录 / 注册 / 改密、OAuth 授权、终端控制台、论坛、状态页、商店下单、VBA 生成器、各站点访问统计
+    </div>
+    <p>站点实时状态可在 <a href="https://www.caelus.top/status/" target="_blank" rel="noopener">www.caelus.top/status</a> 查看，目前各项检测均为正常。</p>
+
+    <h2>需要你注意：密码已更新</h2>
+    <p>迁移中我们更换了密码的存储算法（更适配新的运行时），因此旧密码不再可用。这一点是我们主动做的，不是你的账号被盗，也不是你记错了密码。</p>
+    <p>重新登录有两种方式：一是在登录页用 OK 平台、GitSource 或星环设计账号登录，已绑定的 Star ID 会自动关联，不需要密码；二是在账号中心点「忘记密码？找回密码」提交申请，我们核对后会生成新密码发到你的注册邮箱。</p>
+
+    <h2>关于数据</h2>
+    <p>如果你在 11 月 1 日之后注册过、下过单，却在新站里找不到对应账号或订单，请带上大致时间与邮箱联系 <a href="mailto:hi@caelus.top">hi@caelus.top</a>，我们会对照备份与邮件记录人工补回。</p>
+
+    <h2>后续安排</h2>
+    <p>这次事故暴露出两个问题：服务依赖了不受我们控制的单一平台，备份周期也太长。接下来服务会继续运行在自有域名与自有账号下，不再依赖单一第三方；数据改为定期快照并做跨平台备份，缩短可回滚的时间窗口；状态页对全部站点做持续监测，出现异常会直接推送到工作室内部群，而不是等用户来反馈。</p>
+
+    <p>这是 Caelus Studio 成立以来最严重的一次中断，影响到了每一位使用 Star ID 的人。很抱歉，也谢谢在这段时间帮我们确认问题、耐心等待恢复的你。</p>
+    <p>— Caelus Studio<br>2026 年 12 月 12 日</p>
+
+    <a class="back-link" href="./">← 返回新闻中心</a>
+  </div>
+
+</article>
+
+<!-- ===== 页脚 ===== -->
+<div class="site-footer">
+  <span>©️ 2026 Caelus Studio</span>
+  <span>新闻中心</span>
+</div>
+
+<script>
+/* ===== 主题切换 ===== */
+(function() {
+  var btn = document.getElementById('themeToggle');
+  var icon = document.getElementById('themeIcon');
+  var html = document.documentElement;
+  function render(theme) {
+    if (theme === 'light') {
+      icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>';
+    } else {
+      icon.innerHTML = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+    }
+  }
+  btn.addEventListener('click', function() {
+    var next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    render(next);
+  });
+  render(html.getAttribute('data-theme'));
+})();
+
+/* ===== 导航栏滚动状态 ===== */
+(function() {
+  var nav = document.getElementById('siteNav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ===== 自定义圆形光标 ===== */
+(function() {
+  var cursor = document.getElementById('customCursor');
+  document.addEventListener('mousemove', function(e) {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.addEventListener('mousedown', function() { cursor.classList.add('clicked'); });
+  document.addEventListener('mouseup', function() { cursor.classList.remove('clicked'); });
+  document.addEventListener('mouseleave', function() { cursor.style.display = 'none'; });
+  document.addEventListener('mouseenter', function() { cursor.style.display = 'block'; });
+  document.querySelectorAll('a, button').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { cursor.classList.add('hover'); });
+    el.addEventListener('mouseleave', function() { cursor.classList.remove('hover'); });
+  });
+})();
+
+/* ===== 入场动画 ===== */
+(function() {
+  var revealEls = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function(el) { observer.observe(el); });
+})();
+</script>
+<script src="i18n.js" defer></script>
+<script>(function(){if(window.top!==window.self)return;var m=document.cookie.match(/(?:^|;\s*)starid_token=([^;]*)/);var tk=m?decodeURIComponent(m[1]):'';if(!tk){try{tk=localStorage.getItem('starid_token')||''}catch(_){}}if(!tk)return;var t=String(document.title||'').replace(/\s*[\u00b7|-]\s*Caelus Studio.*$/i,'').slice(0,60);var p=JSON.stringify({token:tk,path:location.pathname,title:t,url:location.href});try{if(navigator.sendBeacon)navigator.sendBeacon('https://terminal.caelus.top/api/record/news',new Blob([p],{type:'application/json'}));else fetch('https://terminal.caelus.top/api/record/news',{method:'POST',headers:{'content-type':'application/json'},body:p,keepalive:true})}catch(_){}})();</script>
+</body>
+</html>
